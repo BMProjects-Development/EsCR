@@ -1,13 +1,18 @@
 package com.algorithmlx.ecr.client.book.renderer
 
-import com.algorithmlx.ecr.api.client.research.BookElementRenderContext
-import com.algorithmlx.ecr.api.client.research.BookElementRenderers
-import com.algorithmlx.ecr.api.client.research.BookRecipeRenderers
+import com.algorithmlx.ecr.api.client.research.element.BookElementRenderContext
+import com.algorithmlx.ecr.api.client.research.element.BookElementRenderers
+import com.algorithmlx.ecr.api.client.research.recipe.BookRecipeRenderers
 import com.algorithmlx.ecr.api.multiblock.MultiblockDefinitions
 import com.algorithmlx.ecr.api.research.ResearchIds
-import com.algorithmlx.ecr.api.research.content.*
-import com.algorithmlx.ecr.client.book.BookLinkedTextLayout
-import com.algorithmlx.ecr.client.book.controller.MultiblockBookPreviewController
+import com.algorithmlx.ecr.api.research.content.element.impl.AssembledMultiblockBookElement
+import com.algorithmlx.ecr.api.research.content.element.impl.BlockBookElement
+import com.algorithmlx.ecr.api.research.content.element.impl.BookMultiblockElement
+import com.algorithmlx.ecr.api.research.content.element.impl.ItemBookElement
+import com.algorithmlx.ecr.api.research.content.element.impl.MultiblockBookElement
+import com.algorithmlx.ecr.api.research.content.element.impl.TextBookElement
+import com.algorithmlx.ecr.client.book.controller.preview.MultiblockBookPreviewController
+import com.algorithmlx.ecr.client.book.layout.BookLinkedTextLayout
 import com.algorithmlx.ecr.client.book.recipe.mod.MagicTableRenderer
 import com.algorithmlx.ecr.client.book.recipe.mod.MithrilineFurnaceRenderer
 import com.algorithmlx.ecr.client.book.recipe.mod.RadiatingChamberRenderer

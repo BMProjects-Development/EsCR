@@ -1,9 +1,9 @@
 package com.algorithmlx.ecr.client.book.renderer
 
-import com.algorithmlx.ecr.api.client.research.BookElementRenderContext
-import com.algorithmlx.ecr.api.client.research.BookElementRenderers
-import com.algorithmlx.ecr.api.research.content.GroupBookElement
-import com.algorithmlx.ecr.client.book.BookGroupLayout
+import com.algorithmlx.ecr.api.client.research.element.BookElementRenderContext
+import com.algorithmlx.ecr.api.client.research.element.BookElementRenderers
+import com.algorithmlx.ecr.api.research.content.element.impl.GroupBookElement
+import com.algorithmlx.ecr.client.book.layout.BookGroupLayout
 import kotlin.math.roundToInt
 
 object BookGroupRenderer {

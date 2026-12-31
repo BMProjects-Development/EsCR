@@ -1,0 +1,21 @@
+[versions]
+neoforge = "26.3.0.4-beta"
+kotlin-serialization = "1.11.0"
+kotlin-coroutines = "1.11.0"
+fabric-api = "0.160.7+26.3"
+fabric-loader = "0.19.5"
+fabric-language-kotlin = "1.14.1+kotlin.2.4.20"
+
+[libraries]
+kotlinx-serialization-core = { module = "org.jetbrains.kotlinx:kotlinx-serialization-core", version.ref = "kotlin-serialization" }
+kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlin-serialization" }
+kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "kotlin-coroutines" }
+neoforge = { module = "net.neoforged:neoforge", version.ref = "neoforge" }
+fabric-api = { module = "net.fabricmc.fabric-api:fabric-api", version.ref = "fabric-api" }
+fabric-loader = { module = "net.fabricmc:fabric-loader", version.ref = "fabric-loader" }
+fabric-language-kotlin = { module = "net.fabricmc:fabric-language-kotlin", version.ref = "fabric-language-kotlin" }
+
+[bundles]
+kotlinx-serialization = ["kotlinx-serialization-json", "kotlinx-serialization-core"]
+kotlinx-coroutines = ["kotlinx-coroutines-core"]
+fabricmc = ["fabric-api", "fabric-loader"]

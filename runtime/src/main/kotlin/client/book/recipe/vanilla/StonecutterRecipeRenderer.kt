@@ -1,8 +1,8 @@
 package com.algorithmlx.ecr.client.book.recipe.vanilla
 
-import com.algorithmlx.ecr.api.client.research.BookRecipeRenderBuilder
-import com.algorithmlx.ecr.api.client.research.BookRecipeRenderer
-import com.algorithmlx.ecr.api.client.research.BookRecipeSlotType
+import com.algorithmlx.ecr.api.client.research.recipe.BookRecipeRenderBuilder
+import com.algorithmlx.ecr.api.client.research.recipe.BookRecipeRenderer
+import com.algorithmlx.ecr.api.client.research.recipe.slot.BookRecipeSlotType
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.Items
 import net.minecraft.world.item.crafting.StonecutterRecipe

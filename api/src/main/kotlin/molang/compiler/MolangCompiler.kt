@@ -153,9 +153,9 @@ object MolangCompiler {
             }
         }
 
-    internal fun compile(ast: AstBoolean): BoolExpr = ast as? BoolLiteral ?: codegenBoolean(ast)
+    fun compile(ast: AstBoolean): BoolExpr = ast as? BoolLiteral ?: codegenBoolean(ast)
 
-    internal fun compile(ast: AstFloat): FloatExpr = ast as? NumberLiteral ?: codegenFloat(ast)
+    fun compile(ast: AstFloat): FloatExpr = ast as? NumberLiteral ?: codegenFloat(ast)
 
     private fun codegenBoolean(ast: AstBoolean): BoolExpr {
         val className = "GeneratedBooleanExpr${generatedIndex.andIncrement}"

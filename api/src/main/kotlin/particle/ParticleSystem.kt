@@ -24,7 +24,7 @@ class ParticleSystem(
     private val emitters = mutableListOf<ParticleEmitter>()
     private val pendingEmitters = mutableListOf<ParticleEmitter>()
     private var updating = false
-    internal val billboardRenderPasses = linkedMapOf<ParticleEffect.RenderPass, MutableSet<BedrockParticle>>()
+    val billboardRenderPasses = linkedMapOf<ParticleEffect.RenderPass, MutableSet<BedrockParticle>>()
 
     companion object {
         fun create(level: Level) = ParticleSystem(level, Random(), LevelCollisionProvider(level), LevelLightProvider(level))
@@ -53,7 +53,7 @@ class ParticleSystem(
         return emitter
     }
 
-    internal fun addEmitter(emitter: ParticleEmitter) {
+    fun addEmitter(emitter: ParticleEmitter) {
         if (updating) pendingEmitters += emitter else emitters += emitter
     }
 

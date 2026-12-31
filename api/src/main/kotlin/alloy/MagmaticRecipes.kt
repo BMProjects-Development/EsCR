@@ -11,7 +11,7 @@ class MagmaticRecipe(result: ItemStack, val ore: Boolean) {
     init { require(!output.isEmpty && output.count <= output.maxStackSize) { "Invalid magmatic recipe result" } }
 }
 
-internal data class MagmaticRecipeProviderEntry(val id: Identifier, val provider: (ServerLevel, ItemStack) -> MagmaticRecipe?)
+data class MagmaticRecipeProviderEntry(val id: Identifier, val provider: (ServerLevel, ItemStack) -> MagmaticRecipe?)
 
 object MagmaticRecipes {
     @JvmStatic

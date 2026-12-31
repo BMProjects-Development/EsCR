@@ -255,13 +255,13 @@ class BedrockParticle(val emitter: ParticleEmitter, private val localSpace: Tran
         return move(postDt, accelerationInPlane, iteration + 1, true)
     }
 
-    internal fun interpolatedGlobalPosition(partialTick: Float): Vector3f {
+    fun interpolatedGlobalPosition(partialTick: Float): Vector3f {
         val interpolatedPosition = Vector3f(previousPosition).lerp(position, partialTick)
         return if (localSpace == null) interpolatedPosition
         else interpolatedPosition.rotate(localSpace.rotation).add(localSpace.position)
     }
 
-    internal fun extractBillboard(
+    fun extractBillboard(
         worldPosition: Vector3f,
         partialTick: Float,
         cameraPosition: Vector3fc,
@@ -381,7 +381,7 @@ class BedrockParticle(val emitter: ParticleEmitter, private val localSpace: Tran
     }
 }
 
-internal data class ParticleQuad(
+data class ParticleQuad(
     val position: Vector3f,
     val rotation: Quaternionf,
     val size: Vector2f,

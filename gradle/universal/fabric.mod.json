@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "id": "${modId}_loader",
+  "version": "${release}",
+  "name": "${archive} Wrapper",
+  "jars": [{ "file": "META-INF/jarjar/fabric.jar" }]
+}

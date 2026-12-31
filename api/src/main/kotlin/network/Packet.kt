@@ -36,7 +36,7 @@ sealed class PacketType<P : CustomPacketPayload>(
     val maxPayloadSize: MaxPayloadSize?
 )
 
-class ClientboundPacket<P : CustomPacketPayload> internal constructor(
+class ClientboundPacket<P : CustomPacketPayload>(
     type: CustomPacketPayload.Type<P>,
     codec: StreamCodec<in RegistryFriendlyByteBuf, P>,
     maxPayloadSize: MaxPayloadSize?
@@ -50,7 +50,7 @@ class ClientboundPacket<P : CustomPacketPayload> internal constructor(
     }
 }
 
-class ServerboundPacket<P : CustomPacketPayload> internal constructor(
+class ServerboundPacket<P : CustomPacketPayload>(
     type: CustomPacketPayload.Type<P>,
     codec: StreamCodec<in RegistryFriendlyByteBuf, P>,
     val handler: ServerPacketContext.(P) -> Unit,

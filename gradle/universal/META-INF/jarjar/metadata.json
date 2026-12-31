@@ -1,0 +1,8 @@
+{
+  "jars": [{
+    "identifier": { "group": "${modGroup}", "artifact": "${modId}-neoforge" },
+    "version": { "range": "[${release},)", "artifactVersion": "${release}" },
+    "path": "META-INF/jarjar/neoforge.jar",
+    "isObfuscated": false
+  }]
+}

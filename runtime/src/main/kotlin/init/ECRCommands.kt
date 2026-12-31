@@ -2,8 +2,8 @@ package com.algorithmlx.ecr.init
 
 import com.algorithmlx.ecr.api.ModId
 import com.algorithmlx.ecr.api.commands.commands
-import com.algorithmlx.ecr.api.research.ResearchJson
-import com.algorithmlx.ecr.api.research.ResearchProgress
+import com.algorithmlx.ecr.api.research.json.ResearchJson
+import com.algorithmlx.ecr.api.research.progress.ResearchProgress
 import com.algorithmlx.ecr.common.components.playerMatrix
 import com.algorithmlx.ecr.common.components.updatePlayerMatrix
 import com.mojang.brigadier.CommandDispatcher

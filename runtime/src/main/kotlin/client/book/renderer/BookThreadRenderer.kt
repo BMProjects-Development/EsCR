@@ -1,11 +1,10 @@
 package com.algorithmlx.ecr.client.book.renderer
 
-import com.algorithmlx.ecr.client.book.BookRenderPipelines
-import net.minecraft.client.gui.GuiGraphicsExtractor
-import net.minecraft.util.Mth
 import kotlin.math.hypot
 import kotlin.math.roundToInt
 import kotlin.math.sin
+import net.minecraft.client.gui.GuiGraphicsExtractor
+import net.minecraft.util.Mth
 
 object BookThreadRenderer {
     private const val DEFAULT_COMPLETED = 0xFFEAF8FF.toInt()

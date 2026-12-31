@@ -4,7 +4,7 @@ import com.algorithmlx.ecr.api.ModId
 import com.algorithmlx.ecr.api.alloy.AlloyContents
 import com.algorithmlx.ecr.api.registries.ECRegistryKeys
 import com.algorithmlx.ecr.api.registries.RegistrationHandler
-import com.algorithmlx.ecr.api.research.BookType
+import com.algorithmlx.ecr.api.research.book.BookType
 import com.algorithmlx.ecr.common.components.BoundGemComponent
 import com.algorithmlx.ecr.common.components.PlayerMatrixComponent
 import com.algorithmlx.ecr.common.components.SoulStoneComponent

@@ -44,7 +44,7 @@ private class BedrockGeoGpuBatchKey(
     }
 }
 
-internal object BedrockGeoGpuRuntime {
+object BedrockGeoGpuRuntime {
     @Volatile
     var failed = false
         private set

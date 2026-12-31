@@ -4,7 +4,7 @@ import com.algorithmlx.ecr.api.ModId
 import com.algorithmlx.ecr.api.registries.ECRegistries
 import com.algorithmlx.ecr.api.registries.ECRegistryKeys
 import com.algorithmlx.ecr.api.registries.RegistrationHandler
-import com.algorithmlx.ecr.api.research.BookType
+import com.algorithmlx.ecr.api.research.book.BookType
 import com.algorithmlx.ecr.api.utils.ecRL
 import com.algorithmlx.ecr.init.ECRModIDs
 import net.minecraft.resources.ResourceKey

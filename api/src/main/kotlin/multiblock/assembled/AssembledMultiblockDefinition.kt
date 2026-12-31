@@ -222,7 +222,7 @@ class AssembledMultiblockDefinition(
     }
 }
 
-class AssembledMultiblockBuilder internal constructor() {
+class AssembledMultiblockBuilder() {
     private val parts = arrayListOf<AssembledMultiblockPart>()
     private var formedModel: GeoModel? = null
     private var formedModelAnchor: BlockPos = BlockPos.ZERO
@@ -294,7 +294,7 @@ class AssembledMultiblockBuilder internal constructor() {
         formedModel(GeoModel(geometry, texture, renderType, scale, lightMode = lightMode, blockRotation = blockRotation))
     }
 
-    internal fun build(id: Identifier, allowAssemblyFromAnyPart: Boolean): AssembledMultiblockDefinition {
+    fun build(id: Identifier, allowAssemblyFromAnyPart: Boolean): AssembledMultiblockDefinition {
         val shape = unifiedFormedShape
         val builtParts = if (shape == null)
             parts

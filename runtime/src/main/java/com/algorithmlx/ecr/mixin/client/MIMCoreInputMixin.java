@@ -1,6 +1,6 @@
 package com.algorithmlx.ecr.mixin.client;
 
-import com.algorithmlx.ecr.client.screen.MIMScreen;
+import com.algorithmlx.ecr.client.screen.menu.MIMScreen;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;

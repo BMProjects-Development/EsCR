@@ -1,8 +1,8 @@
 package com.algorithmlx.ecr.init.reload
 
-import com.algorithmlx.ecr.api.research.ResearchCatalog
-import com.algorithmlx.ecr.api.research.ResearchJson
-import com.algorithmlx.ecr.api.research.serializer.researchJson
+import com.algorithmlx.ecr.api.research.catalog.ResearchCatalog
+import com.algorithmlx.ecr.api.research.json.ResearchJson
+import com.algorithmlx.ecr.api.research.json.researchJson
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.jsonObject
 import net.minecraft.resources.FileToIdConverter

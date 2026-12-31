@@ -5,9 +5,9 @@ import com.algorithmlx.ecr.api.mru.MRUType
 import com.algorithmlx.ecr.api.multiblock.Multiblock
 import com.algorithmlx.ecr.api.multiblock.MultiblockMatcherType
 import com.algorithmlx.ecr.api.multiblock.assembled.AssembledMultiblockDefinition
-import com.algorithmlx.ecr.api.research.BookType
-import com.algorithmlx.ecr.api.research.content.BookElementSerializer
-import com.algorithmlx.ecr.api.research.ResearchTaskSerializer
+import com.algorithmlx.ecr.api.research.book.BookType
+import com.algorithmlx.ecr.api.research.serializer.element.BookElementSerializer
+import com.algorithmlx.ecr.api.research.serializer.task.ResearchTaskSerializer
 import net.minecraft.core.Registry
 import net.minecraft.resources.ResourceKey
 

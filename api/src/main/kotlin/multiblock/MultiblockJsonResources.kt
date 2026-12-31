@@ -6,7 +6,7 @@ import net.minecraft.resources.Identifier
 import java.util.Collections
 
 data class MultiblockJsonResources(val multiblocks: Map<Identifier, String> = emptyMap(), val assembledMultiblocks: Map<Identifier, String> = emptyMap()) {
-    internal fun immutableCopy() = MultiblockJsonResources(
+    fun immutableCopy() = MultiblockJsonResources(
         Collections.unmodifiableMap(LinkedHashMap(multiblocks)),
         Collections.unmodifiableMap(LinkedHashMap(assembledMultiblocks))
     )

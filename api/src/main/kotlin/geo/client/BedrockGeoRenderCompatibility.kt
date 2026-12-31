@@ -14,7 +14,7 @@ object BedrockGeoRenderCompatibility {
         loggedDetectorFailure.set(false)
     }
 
-    internal fun canUseGpuRendering(): Boolean = try {
+    fun canUseGpuRendering(): Boolean = try {
         !shaderPackInUseDetector()
     } catch (error: Throwable) {
         if (loggedDetectorFailure.compareAndSet(false, true))

@@ -1,10 +1,10 @@
 package com.algorithmlx.ecr.network
 
 import com.algorithmlx.ecr.api.geo.client.ClientGeoAnimations
-import com.algorithmlx.ecr.api.research.ClientResearchState
+import com.algorithmlx.ecr.api.research.progress.ClientResearchState
 import com.algorithmlx.ecr.client.renderer.MagicShieldRenderer
 import com.algorithmlx.ecr.client.utils.BoundGemSlotTooltips
-import com.algorithmlx.ecr.client.screen.MIMScreen
+import com.algorithmlx.ecr.client.screen.menu.MIMScreen
 import net.minecraft.client.Minecraft
 
 object ECRClientPackets {

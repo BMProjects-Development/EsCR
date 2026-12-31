@@ -10,13 +10,14 @@ The idea for 4-th part of version 1.12.2 belongs to TheLMiffy1111.
 
 ## Development setup
 
-Install JDK 25 and set `JAVA_HOME` to its root directory. On Windows, Git Bash must also be available to Bazel.
+Use JDK 25 for both Gradle and IntelliJ IDEA. Open the repository as a Gradle project. The wrapper downloads Gradle automatically. On Windows, replace `./gradlew` with `.\gradlew.bat`.
 
-Run `./bazelw build //:prepare_project` on Linux/macOS or `.\bazelw.cmd build //:prepare_project` on Windows. The target prepares the modules' external compile/runtime dependencies, available dependency sources, Minecraft sources, access wideners, NeoForge's patched development JAR and client assets. It can be rerun after dependency changes and uses Bazel's cache.
+- `./gradlew universalJar` builds `build/libs/ECR-1.0.0+mc26.3.jar` for Fabric and NeoForge. Each loader selects its own nested JAR. Architectury Loom uses the unobfuscated Minecraft 26.3 classes.
+- `./gradlew odditiesJar` builds the optional `EsCR-Oddities` universal add-on. Install it alongside ECR.
+- `./gradlew build` builds both mods and runs the checks.
+- `./gradlew :bootstrap-fabric:runClient` or `./gradlew :bootstrap-neoforge:runClient` starts a development client. Use `runServer` for a dedicated server.
 
-Open the repository in IntelliJ IDEA with the JetBrains Bazel plugin, load `.bazelproject`, select JDK 25 and run Bazel Sync. Wait for sync and indexing to finish before checking code analysis. Preparation builds the artifacts used by sync. IDEA still needs to import its own workspace model.
-
-The project inspection profile disables Kotlin's `PackageDirectoryMismatch` inspection because the Bazel importer uses source roots without package-to-directory correspondence. Kotlin package declarations remain authoritative for compilation.
+Edit YAML under `runtime/src/main/resources`. The `team.0mods.yaml2json` plugin generates JSON during resource processing. Use `#$json_flat` for dotted translation keys, `.` for the parent key, and `#$json_lowercase` to lowercase the generated keys.
 
 ## Authors
 

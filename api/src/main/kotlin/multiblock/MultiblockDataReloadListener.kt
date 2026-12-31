@@ -60,7 +60,7 @@ class MultiblockDataReloadListener: SimplePreparableReloadListener<MultiblockDat
         LOGGER.info("Loaded {} JSON multiblocks and {} JSON assembled multiblocks", preparations.multiblocks.size, preparations.assembledMultiblocks.size)
     }
 
-    internal fun decodeMultiblock(json: JsonObject): Multiblock {
+    fun decodeMultiblock(json: JsonObject): Multiblock {
         val layout = decodePattern(json.requiredArray("pattern"))
         val keys = decodeKeys(json.requiredObject("keys"))
         val blocks = layout.symbols.map { symbol ->
@@ -75,7 +75,7 @@ class MultiblockDataReloadListener: SimplePreparableReloadListener<MultiblockDat
         }
     }
 
-    internal fun decodeAssembledMultiblock(id: Identifier, json: JsonObject, fallback: AssembledMultiblockDefinition?): AssembledMultiblockDefinition {
+    fun decodeAssembledMultiblock(id: Identifier, json: JsonObject, fallback: AssembledMultiblockDefinition?): AssembledMultiblockDefinition {
         val effectiveFallback = fallback?.takeUnless { it.requiresJsonDefinition }
         val layout = decodePattern(json.requiredArray("pattern"))
         val keys = decodeKeys(json.requiredObject("keys"))

@@ -61,7 +61,7 @@ object MagicalAlloys {
     fun registerAll(alloys: Collection<MagicalAlloy>) = registerAll(alloys, emptyList())
 
     @Synchronized
-    internal fun registerAll(alloys: Collection<MagicalAlloy>, providers: Collection<MagmaticRecipeProviderEntry>) {
+    fun registerAll(alloys: Collection<MagicalAlloy>, providers: Collection<MagmaticRecipeProviderEntry>) {
         val incoming = alloys.toList()
         val recipes = providers.toList()
         val ids = incoming.map(MagicalAlloy::id)
@@ -85,6 +85,6 @@ object MagicalAlloys {
     @JvmStatic
     fun findItem(stack: ItemStack): MagicalAlloy? = state.entries.values.firstOrNull { it.isItem(stack) }
 
-    internal fun findRecipe(level: ServerLevel, input: ItemStack): MagmaticRecipe? =
+    fun findRecipe(level: ServerLevel, input: ItemStack): MagmaticRecipe? =
         if (input.isEmpty) null else state.providers.values.firstNotNullOfOrNull { it(level, input.copy()) }
 }

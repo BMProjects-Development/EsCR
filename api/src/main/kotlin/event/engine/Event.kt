@@ -1,7 +1,7 @@
 package com.algorithmlx.ecr.api.event.engine
 
 abstract class Event protected constructor() {
-    internal var cancellationState = false
+    var cancellationState = false
 }
 
 interface ICancellableEvent {
@@ -25,6 +25,6 @@ fun interface EventListener<in E : Event> {
 }
 
 @JvmInline
-value class Subscription internal constructor(internal val remove: () -> Unit): AutoCloseable {
+value class Subscription(val remove: () -> Unit): AutoCloseable {
     override fun close() = remove()
 }

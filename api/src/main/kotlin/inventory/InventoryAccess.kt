@@ -26,12 +26,12 @@ class InventoryEndpoint(val container: Container, val side: Direction? = null, v
                 (side == null || view.container !is WorldlyContainer || view.container.canTakeItemThroughFace(view.index, stack, side))
         }
 
-    internal fun physicalSlot(slot: Int): InventorySlot = InventorySlot.path(container, slot).last()
+    fun physicalSlot(slot: Int): InventorySlot = InventorySlot.path(container, slot).last()
 
-    internal fun maxStackSize(slot: Int, stack: ItemStack): Int =
+    fun maxStackSize(slot: Int, stack: ItemStack): Int =
         InventorySlot.path(container, slot).minOf { view -> (view.container as? PlatformItemContainer)?.capacity(view.index, stack) ?: view.container.getMaxStackSize(stack) }
 
-    internal fun totalCapacity(slot: Int, stack: ItemStack): Long =
+    fun totalCapacity(slot: Int, stack: ItemStack): Long =
         InventorySlot.path(container, slot).minOf { view ->
             (view.container as? PlatformItemContainer)?.totalCapacity(view.index, stack)
                 ?: minOf(stack.maxStackSize, view.container.getMaxStackSize(stack)).toLong()

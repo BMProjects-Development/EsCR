@@ -1,7 +1,7 @@
 package com.algorithmlx.ecr.common.magic
 
 import com.algorithmlx.ecr.api.item.MagicShieldBreaker
-import com.algorithmlx.ecr.api.research.ResearchProgress
+import com.algorithmlx.ecr.api.research.progress.ResearchProgress
 import com.algorithmlx.ecr.api.utils.ecRL
 import com.algorithmlx.ecr.init.ECRModIDs
 import com.algorithmlx.ecr.init.ResourceKeys

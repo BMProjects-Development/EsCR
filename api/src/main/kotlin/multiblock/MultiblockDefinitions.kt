@@ -51,7 +51,7 @@ object MultiblockDefinitions {
     fun jsonResources(): MultiblockJsonResources = loadedJsonResources
 
     @Synchronized
-    internal fun installJsonDefinitions(
+    fun installJsonDefinitions(
         multiblocks: Map<Identifier, Multiblock>,
         assembledMultiblocks: Map<Identifier, AssembledMultiblockDefinition>,
         resources: MultiblockJsonResources = loadedJsonResources

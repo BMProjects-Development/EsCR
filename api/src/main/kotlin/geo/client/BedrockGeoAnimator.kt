@@ -96,7 +96,7 @@ object BedrockGeoAnimator {
         return BedrockGeoPose(transforms, normals)
     }
 
-    internal fun animationTime(
+    fun animationTime(
         animation: BedrockAnimation,
         playback: GeoAnimationPlayback,
         context: MolangContext,
@@ -125,7 +125,7 @@ object BedrockGeoAnimator {
         return forwardTime?.let { time -> if (playback.speed < 0F) length - time else time }
     }
 
-    internal fun isFinished(
+    fun isFinished(
         animation: BedrockAnimation,
         playback: GeoAnimationPlayback,
         context: MolangContext,
@@ -175,7 +175,7 @@ object BedrockGeoAnimator {
 
     private fun radians(degrees: Float): Float = degrees * (PI.toFloat() / 180F)
 
-    internal fun blendScale(
+    fun blendScale(
         current: Vector3f,
         sampled: Vector3f,
         weight: Float,
@@ -187,7 +187,7 @@ object BedrockGeoAnimator {
             current.add((sampled.x - 1F) * weight, (sampled.y - 1F) * weight, (sampled.z - 1F) * weight)
     }
 
-    internal fun safeNormalScale(scale: Float): Float = if (scale.isFinite() && abs(scale) > MIN_NORMAL_SCALE) 1F / scale else 1F
+    fun safeNormalScale(scale: Float): Float = if (scale.isFinite() && abs(scale) > MIN_NORMAL_SCALE) 1F / scale else 1F
 
     private class MutableBonePose {
         val position = Vector3f()

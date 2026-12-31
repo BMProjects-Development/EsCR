@@ -24,7 +24,7 @@ object BedrockParticleRenderTypes {
 
     fun init() = Unit
 
-    internal fun get(texture: Identifier, material: BedrockParticleFile.Material): RenderType = cache.computeIfAbsent(Key(texture, material), ::create)
+    fun get(texture: Identifier, material: BedrockParticleFile.Material): RenderType = cache.computeIfAbsent(Key(texture, material), ::create)
 
     private fun create(key: Key): RenderType {
         val pipeline =

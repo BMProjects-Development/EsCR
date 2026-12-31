@@ -140,7 +140,7 @@ class ParticleEmitter(
         return if (rate > 0f) 1f / rate else Float.POSITIVE_INFINITY
     }
 
-    internal fun emit(dt: Float, inheritVelocity: Boolean = false) {
+    fun emit(dt: Float, inheritVelocity: Boolean = false) {
         val localSpace = if (components.emitterLocalSpace?.position == true) transform else null
         val particle = BedrockParticle(this, localSpace)
         particle.emit(inheritVelocity)
@@ -165,7 +165,7 @@ class ParticleEmitter(
         if (renderPassSet.isEmpty()) system.billboardRenderPasses.remove(renderPass)
     }
 
-    internal fun dispose() {
+    fun dispose() {
         particles.forEach(::onRemove)
         particles.clear()
     }

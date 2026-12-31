@@ -5,8 +5,4 @@ logs/
 build/
 .kotlin/
 .tmp/
-!tools/build/
-!tools/build/**
-bazel-*
-.bazelbsp/
-.bazelrc.local
+.gradle/

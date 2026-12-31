@@ -6,7 +6,7 @@ import net.minecraft.world.phys.Vec3
 class StructurePosition private constructor(private val positions: List<BlockPos>) {
     operator fun get(pos: BlockPos) = positions.map(pos::offset)
 
-    class Builder internal constructor() {
+    class Builder() {
         private val positions = mutableListOf<BlockPos>()
 
         fun pos(pos: BlockPos) {
@@ -19,7 +19,7 @@ class StructurePosition private constructor(private val positions: List<BlockPos
 
         fun pos(vec: Vec3) = pos(vec.x, vec.y, vec.z)
 
-        internal fun build() = StructurePosition(positions.toList())
+        fun build() = StructurePosition(positions.toList())
     }
 }
 

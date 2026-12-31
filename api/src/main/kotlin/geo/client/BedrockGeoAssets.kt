@@ -72,7 +72,7 @@ object BedrockGeoAssets: ResourceManagerReloadListener {
 
     fun hasAnimation(identifier: String): Boolean = identifier in animations
 
-    internal fun geometryResourceAliases(location: Identifier): Set<Identifier> = buildSet {
+    fun geometryResourceAliases(location: Identifier): Set<Identifier> = buildSet {
         add(location)
         val folder = GEOMETRY_FOLDERS.firstOrNull { candidate -> location.path.startsWith("$candidate/") } ?: return@buildSet
         val relativePath = location.path.removePrefix("$folder/").removeSuffix(GEOMETRY_SUFFIX)

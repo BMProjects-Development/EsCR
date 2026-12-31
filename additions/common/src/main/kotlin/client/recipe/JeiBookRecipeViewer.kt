@@ -1,6 +1,6 @@
 package com.algorithmlx.ecr.additions.client.recipe
 
-import com.algorithmlx.ecr.api.client.research.BookRecipeViewer
+import com.algorithmlx.ecr.api.client.research.recipe.viewer.BookRecipeViewer
 import mezz.jei.api.constants.VanillaTypes
 import mezz.jei.api.recipe.RecipeIngredientRole
 import mezz.jei.api.runtime.IJeiRuntime

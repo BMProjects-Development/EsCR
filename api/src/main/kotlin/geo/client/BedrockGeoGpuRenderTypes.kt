@@ -7,7 +7,7 @@ import net.minecraft.client.renderer.rendertype.RenderType
 import net.minecraft.resources.Identifier
 import java.util.concurrent.ConcurrentHashMap
 
-internal object BedrockGeoGpuRenderTypes {
+object BedrockGeoGpuRenderTypes {
     private val cache = ConcurrentHashMap<Key, RenderType>()
 
     fun get(texture: Identifier, type: GeoRenderType): RenderType = cache.computeIfAbsent(Key(texture, type), ::create)

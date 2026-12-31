@@ -8,7 +8,7 @@ import net.minecraft.world.item.ItemStack
 import java.util.Collections
 import java.util.IdentityHashMap
 
-internal class InventoryTransaction: AutoCloseable {
+class InventoryTransaction: AutoCloseable {
     private class SlotState(val slot: InventorySlot) {
         val before: ItemStack = slot.container.getItem(slot.index).copy()
         var after: ItemStack = before.copy()

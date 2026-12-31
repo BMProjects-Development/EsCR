@@ -116,7 +116,7 @@ data class BlockPropertiesData(
     }
 }
 
-class JSONBlockProperties internal constructor(private val properties: BlockBehaviour.Properties) {
+class JSONBlockProperties(private val properties: BlockBehaviour.Properties) {
     private var loaded = false
 
     @Synchronized

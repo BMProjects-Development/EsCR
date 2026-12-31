@@ -33,11 +33,11 @@ interface CommandTarget<S> {
     val node: CommandNode<S>
 }
 
-class LiteralReference<S> internal constructor(override val node: LiteralCommandNode<S>, val aliases: Map<String, LiteralCommandNode<S>>): CommandTarget<S> {
+class LiteralReference<S>(override val node: LiteralCommandNode<S>, val aliases: Map<String, LiteralCommandNode<S>>): CommandTarget<S> {
     val name: String get() = node.name
 }
 
-class CommandArgument<S, T> internal constructor(
+class CommandArgument<S, T>(
     val name: String,
     val parser: ArgumentType<*>,
     private val reader: (CommandContext<S>, String) -> T
@@ -50,7 +50,7 @@ class CommandArgument<S, T> internal constructor(
 
     fun read(context: CommandContext<S>): T = reader(context, name)
 
-    internal fun attach(node: ArgumentCommandNode<S, *>) {
+    fun attach(node: ArgumentCommandNode<S, *>) {
         check(attachedNode == null) { "Argument '$name' is already attached to a command tree" }
         attachedNode = node
     }
@@ -62,7 +62,7 @@ inline fun <S, reified T : Any> CommandContext<S>.argument(name: String): T = ge
 
 inline fun <S, reified T : Any> CommandContext<S>.argumentOrNull(name: String): T? = runCatching { argument<S, T>(name) }.getOrNull()
 
-class CommandArguments<S> internal constructor(private val context: CommandContext<S>) {
+class CommandArguments<S>(private val context: CommandContext<S>) {
     @Suppress("UNCHECKED_CAST")
     operator fun <T> get(name: String): T = context.getArgument(name, Any::class.java) as T
 
@@ -74,7 +74,7 @@ class CommandArguments<S> internal constructor(private val context: CommandConte
     operator fun <T> getValue(thisRef: Any?, property: KProperty<*>): T = get(property.name)
 }
 
-open class CommandCall<S> internal constructor(val context: CommandContext<S>) {
+open class CommandCall<S>(val context: CommandContext<S>) {
     val source: S get() = context.source
     val input: String get() = context.input
     val range: StringRange get() = context.range
@@ -92,7 +92,7 @@ open class CommandCall<S> internal constructor(val context: CommandContext<S>) {
     operator fun <T> CommandArgument<S, T>.getValue(thisRef: Any?, property: KProperty<*>): T = read(context)
 }
 
-class CommandSuggestions<S> internal constructor(context: CommandContext<S>, val builder: SuggestionsBuilder): CommandCall<S>(context) {
+class CommandSuggestions<S>(context: CommandContext<S>, val builder: SuggestionsBuilder): CommandCall<S>(context) {
     val remaining: String get() = builder.remaining
     val remainingLowerCase: String get() = builder.remainingLowerCase
     val start: Int get() = builder.start
@@ -141,7 +141,7 @@ data class CommandResult<S>(val context: CommandContext<S>, val success: Boolean
 }
 
 @BrigadierCommandDsl
-abstract class CommandContainer<S> internal constructor() {
+abstract class CommandContainer<S>() {
     protected abstract fun attach(node: CommandNode<S>): CommandNode<S>
 
     fun then(node: CommandNode<S>): CommandNode<S> = attach(node)
@@ -216,7 +216,7 @@ abstract class CommandContainer<S> internal constructor() {
 }
 
 @BrigadierCommandDsl
-abstract class CommandNodeScope<S, B : ArgumentBuilder<S, B>> internal constructor(val brigadier: B): CommandContainer<S>() {
+abstract class CommandNodeScope<S, B : ArgumentBuilder<S, B>>(val brigadier: B): CommandContainer<S>() {
     override fun attach(node: CommandNode<S>): CommandNode<S> {
         brigadier.then(node)
         return brigadier.arguments.first { it.name == node.name }
@@ -286,8 +286,8 @@ abstract class CommandNodeScope<S, B : ArgumentBuilder<S, B>> internal construct
 }
 
 @BrigadierCommandDsl
-class LiteralCommandScope<S> internal constructor(brigadier: LiteralArgumentBuilder<S>): CommandNodeScope<S, LiteralArgumentBuilder<S>>(brigadier) {
-    internal val declaredAliases = linkedSetOf<String>()
+class LiteralCommandScope<S>(brigadier: LiteralArgumentBuilder<S>): CommandNodeScope<S, LiteralArgumentBuilder<S>>(brigadier) {
+    val declaredAliases = linkedSetOf<String>()
 
     fun alias(name: String) {
         declaredAliases += name
@@ -299,7 +299,7 @@ class LiteralCommandScope<S> internal constructor(brigadier: LiteralArgumentBuil
 }
 
 @BrigadierCommandDsl
-class ArgumentCommandScope<S, T> internal constructor(brigadier: RequiredArgumentBuilder<S, T>): CommandNodeScope<S, RequiredArgumentBuilder<S, T>>(brigadier) {
+class ArgumentCommandScope<S, T>(brigadier: RequiredArgumentBuilder<S, T>): CommandNodeScope<S, RequiredArgumentBuilder<S, T>>(brigadier) {
     fun suggests(provider: SuggestionProvider<S>) {
         brigadier.suggests(provider)
     }
@@ -325,7 +325,7 @@ class ArgumentCommandScope<S, T> internal constructor(brigadier: RequiredArgumen
 }
 
 @BrigadierCommandDsl
-class CommandTreeScope<S> internal constructor(val dispatcher: CommandDispatcher<S>): CommandContainer<S>() {
+class CommandTreeScope<S>(val dispatcher: CommandDispatcher<S>): CommandContainer<S>() {
     val root: RootCommandNode<S>
         get() = dispatcher.root
 

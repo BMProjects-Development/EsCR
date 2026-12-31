@@ -392,7 +392,7 @@ data class MultiblockWorldMatch(
     val matches: Boolean get() = state in expectedStates
 }
 
-class ScalablePatternContext internal constructor(
+class ScalablePatternContext(
     val outerRadius: Int,
     val x: Int,
     val y: Int,

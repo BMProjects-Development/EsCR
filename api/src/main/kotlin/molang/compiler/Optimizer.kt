@@ -3,7 +3,7 @@ package com.algorithmlx.ecr.api.molang.compiler
 import com.algorithmlx.ecr.api.molang.lexer.Token
 import com.algorithmlx.ecr.api.molang.parser.*
 
-internal fun optimizeConstants(ast: AstFloat): AstFloat {
+fun optimizeConstants(ast: AstFloat): AstFloat {
     return when (ast) {
         is NumberLiteral, is VariableAccess -> ast
         is Assignment -> {
@@ -61,7 +61,7 @@ internal fun optimizeConstants(ast: AstFloat): AstFloat {
     }
 }
 
-internal fun optimizeBooleanConstants(ast: AstBoolean): AstBoolean {
+fun optimizeBooleanConstants(ast: AstBoolean): AstBoolean {
     return when (ast) {
         is BoolLiteral, is VariableAccess -> ast
         is CompareOp -> {

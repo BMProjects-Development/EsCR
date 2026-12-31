@@ -1,16 +1,29 @@
 package com.algorithmlx.ecr.client.book.renderer
 
 import com.algorithmlx.ecr.api.ModId
-import com.algorithmlx.ecr.api.client.research.*
+import com.algorithmlx.ecr.api.client.research.element.BookElementRenderContext
+import com.algorithmlx.ecr.api.client.research.recipe.BookRecipeRenderBuilder
+import com.algorithmlx.ecr.api.client.research.recipe.BookRecipeRenderers
+import com.algorithmlx.ecr.api.client.research.recipe.element.BookRecipeAssembledMultiblock
+import com.algorithmlx.ecr.api.client.research.recipe.element.BookRecipeLink
+import com.algorithmlx.ecr.api.client.research.recipe.element.BookRecipeMultiblock
+import com.algorithmlx.ecr.api.client.research.recipe.element.BookRecipeRenderElement
+import com.algorithmlx.ecr.api.client.research.recipe.element.BookRecipeSlot
+import com.algorithmlx.ecr.api.client.research.recipe.element.BookRecipeTooltip
+import com.algorithmlx.ecr.api.client.research.recipe.slot.BookRecipeSlotContent
+import com.algorithmlx.ecr.api.client.research.recipe.slot.BookRecipeSlotType
+import com.algorithmlx.ecr.api.client.research.recipe.viewer.BookRecipeViewers
 import com.algorithmlx.ecr.api.multiblock.MultiblockDefinitions
-import com.algorithmlx.ecr.api.research.ClientResearchState
-import com.algorithmlx.ecr.api.research.content.AssembledMultiblockBookElement
-import com.algorithmlx.ecr.api.research.content.CraftingBookElement
-import com.algorithmlx.ecr.api.research.content.MultiblockBookElement
+import com.algorithmlx.ecr.api.research.content.element.impl.AssembledMultiblockBookElement
+import com.algorithmlx.ecr.api.research.content.element.impl.CraftingBookElement
+import com.algorithmlx.ecr.api.research.content.element.impl.MultiblockBookElement
+import com.algorithmlx.ecr.api.research.progress.ClientResearchState
 import com.algorithmlx.ecr.api.utils.ecRL
-import com.algorithmlx.ecr.client.book.BookResearchLinkController
-import com.algorithmlx.ecr.client.book.controller.MultiblockBookPreviewController
+import com.algorithmlx.ecr.client.book.controller.BookResearchLinkController
+import com.algorithmlx.ecr.client.book.controller.preview.MultiblockBookPreviewController
 import com.mojang.blaze3d.platform.cursor.CursorTypes
+import kotlin.math.max
+import kotlin.math.roundToInt
 import net.minecraft.client.Minecraft
 import net.minecraft.client.renderer.RenderPipelines
 import net.minecraft.core.registries.BuiltInRegistries
@@ -22,8 +35,6 @@ import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.TooltipFlag
 import net.minecraft.world.item.crafting.Recipe
 import net.minecraft.world.item.crafting.display.SlotDisplayContext
-import kotlin.math.max
-import kotlin.math.roundToInt
 
 object BookRecipeElementRenderer {
     private const val SLOT_SIZE = 32

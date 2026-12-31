@@ -8,7 +8,7 @@ import net.minecraft.resources.Identifier
 import net.minecraft.server.level.ServerPlayer
 import java.util.function.Supplier
 
-class Attachment<T : Any> internal constructor(val id: Identifier) {
+class Attachment<T : Any>(val id: Identifier) {
     @Volatile
     private var delegate: PlatformAttachment<T>? = null
 
@@ -32,7 +32,7 @@ class Attachment<T : Any> internal constructor(val id: Identifier) {
         return value
     }
 
-    internal fun bind(delegate: PlatformAttachment<T>) {
+    fun bind(delegate: PlatformAttachment<T>) {
         check(this.delegate == null) { "Attachment $id already has a platform implementation" }
         this.delegate = delegate
     }
@@ -66,7 +66,7 @@ class AttachmentBuilder<T : Any>(initializer: () -> T) {
         synchronization = AttachmentSynchronization(codec, predicate)
     }
 
-    internal fun build(): AttachmentSpecification<T> {
+    fun build(): AttachmentSpecification<T> {
         check(!built) { "Attachment builder has already been built" }
         check(!copyOnDeath || persistence != null) { "copyOnDeath requires a persistent attachment" }
         built = true

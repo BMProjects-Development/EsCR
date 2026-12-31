@@ -82,7 +82,7 @@ abstract class RecipeScope {
         result = template.asRecipeResult()
     }
 
-    internal fun requireResult(id: Identifier): RecipeResult = requireNotNull(output) { "Recipe $id has no result." }
+    fun requireResult(id: Identifier): RecipeResult = requireNotNull(output) { "Recipe $id has no result." }
 }
 
 abstract class CraftingRecipeScope: RecipeScope() {
@@ -119,7 +119,7 @@ class ShapedRecipeScope(override val id: Identifier): CraftingRecipeScope() {
         keys[char] = ingredient
     }
 
-    internal fun build(): RecipeSpec {
+    fun build(): RecipeSpec {
         require(rows.isNotEmpty()) { "Recipe $id has no pattern." }
         require(rows.size <= 3) { "Recipe $id has ${rows.size} rows. Max: 3." }
 
@@ -162,7 +162,7 @@ class ShapelessRecipeScope(override val id: Identifier): CraftingRecipeScope() {
     infix fun Ingredient.repeat(count: Int) = add(this, count)
     infix fun IngredientSpec.repeat(count: Int) = add(this, count)
 
-    internal fun build(): RecipeSpec {
+    fun build(): RecipeSpec {
         require(ingredients.isNotEmpty()) { "Recipe $id has no ingredients." }
         require(ingredients.size <= 9) { "Recipe $id has ${ingredients.size} ingredients; shapeless crafting supports at most 9." }
 
@@ -195,7 +195,7 @@ class CookingRecipeScope(override val id: Identifier, private val kind: CookingR
         input = ingredient(native)
     }
 
-    internal fun build(): RecipeSpec {
+    fun build(): RecipeSpec {
         require(cookingTime > 0) { "Recipe $id cookingTime must be positive" }
         require(experience >= 0f) { "Recipe $id experience cannot be negative" }
 
@@ -226,7 +226,7 @@ class StonecuttingRecipeScope(override val id: Identifier): RecipeScope() {
         input = ingredient(native)
     }
 
-    internal fun build(): RecipeSpec = StonecutterRecipeSpec(id, requireNotNull(inputSpec) { "Recipe $id has no input" }, requireResult(id), showNotification)
+    fun build(): RecipeSpec = StonecutterRecipeSpec(id, requireNotNull(inputSpec) { "Recipe $id has no input" }, requireResult(id), showNotification)
 }
 
 @RecipeDsl
@@ -271,7 +271,7 @@ class SmithingTransformRecipeScope(override val id: Identifier): RecipeScope() {
         addition = ingredient(native)
     }
 
-    internal fun build(): RecipeSpec = SmithingTransformRecipeSpec(
+    fun build(): RecipeSpec = SmithingTransformRecipeSpec(
         id,
         template,
         requireNotNull(base) { "Recipe $id has no smithing base ingredient" },
@@ -283,7 +283,7 @@ class SmithingTransformRecipeScope(override val id: Identifier): RecipeScope() {
 
 @RecipeDsl
 class RecipesScope(private val namespace: String) {
-    internal val declarations = mutableListOf<RecipeSpec>()
+    val declarations = mutableListOf<RecipeSpec>()
 
     private fun id(path: String): Identifier {
         require(path.isNotBlank()) { "Recipe path cannot be blank" }

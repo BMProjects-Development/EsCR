@@ -2,8 +2,8 @@ package com.algorithmlx.ecr.common.item
 
 import com.algorithmlx.ecr.api.item.HasSubItem
 import com.algorithmlx.ecr.api.registries.ECRegistries
-import com.algorithmlx.ecr.api.research.BookType
-import com.algorithmlx.ecr.api.research.ResearchProgress
+import com.algorithmlx.ecr.api.research.book.BookType
+import com.algorithmlx.ecr.api.research.progress.ResearchProgress
 import com.algorithmlx.ecr.registry.BookTypeRegistry
 import com.algorithmlx.ecr.registry.DataComponentRegistry
 import net.minecraft.server.level.ServerPlayer

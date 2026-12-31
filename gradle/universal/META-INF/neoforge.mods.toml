@@ -1,0 +1,8 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="${license}"
+
+[[mods]]
+modId="${modId}_loader"
+version="${release}"
+displayName="${archive} Wrapper"

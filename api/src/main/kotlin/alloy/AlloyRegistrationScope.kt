@@ -13,8 +13,8 @@ import net.minecraft.world.level.ItemLike
 
 @ECRDsl
 class AlloyRegistrationScope(namespace: String): ECRAPIScope(namespace) {
-    internal val declarations = mutableListOf<MagicalAlloy>()
-    internal val providers = mutableListOf<MagmaticRecipeProviderEntry>()
+    val declarations = mutableListOf<MagicalAlloy>()
+    val providers = mutableListOf<MagmaticRecipeProviderEntry>()
 
     fun alloy(path: String, block: AlloyBuilder.() -> Unit): MagicalAlloy = alloy(AlloyBuilder(id(path)).apply(block).build())
     fun alloy(alloy: MagicalAlloy): MagicalAlloy = alloy.also(declarations::add)

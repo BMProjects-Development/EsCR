@@ -3,9 +3,9 @@ package com.algorithmlx.ecr.registry
 import com.algorithmlx.ecr.api.ModId
 import com.algorithmlx.ecr.api.registries.ECRegistries
 import com.algorithmlx.ecr.api.registries.RegistrationHandler
-import com.algorithmlx.ecr.api.research.ResearchTaskSerializer
-import com.algorithmlx.ecr.api.research.content.BookElementSerializer
 import com.algorithmlx.ecr.api.research.serializer.ResearchSerializers
+import com.algorithmlx.ecr.api.research.serializer.element.BookElementSerializer
+import com.algorithmlx.ecr.api.research.serializer.task.ResearchTaskSerializer
 
 object ResearchSerializerRegistry: RegistrationHandler(ModId) {
     init {

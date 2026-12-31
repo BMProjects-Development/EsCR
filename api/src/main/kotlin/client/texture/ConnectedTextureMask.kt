@@ -33,13 +33,13 @@ object ConnectedTextureMask {
         return mask
     }
 
-    internal fun straightThroughThreeWay(mask: Int): Int {
+    fun straightThroughThreeWay(mask: Int): Int {
         if (Integer.bitCount(mask) != 3) return mask
         val missingSide = (0..3).first { mask and (1 shl it) == 0 }
         return mask and (1 shl ((missingSide + 2) % 4)).inv()
     }
 
-    internal fun fourWayFromDiagonals(hasDiagonal: (firstSide: Int, secondSide: Int) -> Boolean): Int {
+    fun fourWayFromDiagonals(hasDiagonal: (firstSide: Int, secondSide: Int) -> Boolean): Int {
         var missingCorners = 0
         for (side in 0..3) {
             val nextSide = (side + 1) % 4
@@ -58,7 +58,7 @@ object ConnectedTextureMask {
         }
     }
 
-    internal fun withoutRejectedConnections(mask: Int, accepts: (side: Int) -> Boolean): Int {
+    fun withoutRejectedConnections(mask: Int, accepts: (side: Int) -> Boolean): Int {
         var result = mask
         for (side in 0..3) {
             val bit = 1 shl side

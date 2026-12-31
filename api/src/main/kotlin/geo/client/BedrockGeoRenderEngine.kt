@@ -65,7 +65,7 @@ object BedrockGeoRenderEngine {
         )
     }
 
-    internal fun onAssetsReload() {
+    fun onAssetsReload() {
         loggedMissingGeometries.clear()
         BedrockGeoGpuMeshCache.requestInvalidation()
         BedrockGeoGpuRenderTypes.clear()

@@ -97,7 +97,7 @@ class GeoAnimationState {
     fun isPlaying(layer: String, animation: String? = null): Boolean = playbacks[layer]?.let { animation == null || it.animation == animation } == true
 
     @Synchronized
-    internal fun removeIfCurrent(playback: GeoAnimationPlayback): Boolean {
+    fun removeIfCurrent(playback: GeoAnimationPlayback): Boolean {
         val current = playbacks[playback.layer] ?: return false
         if (current.animation != playback.animation ||
         current.startTimeSeconds != playback.startTimeSeconds ||

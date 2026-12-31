@@ -1,8 +1,8 @@
 package com.algorithmlx.ecr.api.dsl
 
 import com.algorithmlx.ecr.api.ECRAPIScope
-import com.algorithmlx.ecr.api.client.research.BookRecipeViewer
-import com.algorithmlx.ecr.api.client.research.BookRecipeViewers
+import com.algorithmlx.ecr.api.client.research.recipe.viewer.BookRecipeViewer
+import com.algorithmlx.ecr.api.client.research.recipe.viewer.BookRecipeViewers
 import com.algorithmlx.ecr.api.client.texture.ConnectedTexture
 import com.algorithmlx.ecr.api.client.texture.ConnectedTextures
 import net.minecraft.world.level.block.Block

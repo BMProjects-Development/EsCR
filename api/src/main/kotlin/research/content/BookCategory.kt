@@ -14,13 +14,3 @@ data class BookCategory(
     val threadColor: Int? = null,
     val titleShadow: Boolean = false
 )
-
-data class BookShader(val vertex: Identifier, val fragment: Identifier = vertex)
-
-data class BookIcon(val item: Identifier? = null, val texture: Identifier? = null) {
-    init {
-        require(item == null || texture == null)
-    }
-}
-
-data class BookText(val value: String, val translated: Boolean = true)

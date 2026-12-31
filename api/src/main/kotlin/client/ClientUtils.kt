@@ -26,7 +26,7 @@ class MRULineAnimation(private val smoothingSpeed: Double = DEFAULT_SMOOTHING_SP
 
     fun sample(storage: MRUStorage, deltaTicks: Float): Double = sample(storage.mru, storage.mruCapacity, deltaTicks)
 
-    internal fun sample(mru: Int, capacity: Int, deltaTicks: Float): Double {
+    fun sample(mru: Int, capacity: Int, deltaTicks: Float): Double {
         val targetFill = calculateMRUFill(mru, capacity)
         if (!initialized) {
             initialized = true

@@ -20,9 +20,9 @@ import com.algorithmlx.ecr.api.item.HasSubItem
 import com.algorithmlx.ecr.api.item.NoTab
 import com.algorithmlx.ecr.api.mru.resolveMRUDevice
 import com.algorithmlx.ecr.api.multiblock.MultiblockDataReloadListener
-import com.algorithmlx.ecr.api.research.ResearchAccess
-import com.algorithmlx.ecr.api.research.ResearchProgress
-import com.algorithmlx.ecr.api.research.content.ResearchAction
+import com.algorithmlx.ecr.api.research.access.ResearchAccess
+import com.algorithmlx.ecr.api.research.access.ResearchAction
+import com.algorithmlx.ecr.api.research.progress.ResearchProgress
 import com.algorithmlx.ecr.api.utils.ecRL
 import com.algorithmlx.ecr.common.inventory.ControlRodItem
 import com.algorithmlx.ecr.api.inventory.InventoryAccess

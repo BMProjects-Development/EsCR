@@ -1,13 +1,19 @@
 package com.algorithmlx.ecr.client.book.renderer
 
 import com.algorithmlx.ecr.api.ModId
-import com.algorithmlx.ecr.api.client.research.BookElementRenderContext
-import com.algorithmlx.ecr.api.research.*
+import com.algorithmlx.ecr.api.client.research.element.BookElementRenderContext
+import com.algorithmlx.ecr.api.research.catalog.ResearchCatalog
 import com.algorithmlx.ecr.api.research.content.BookEntry
 import com.algorithmlx.ecr.api.research.content.BookIcon
 import com.algorithmlx.ecr.api.research.content.BookText
-import com.algorithmlx.ecr.api.research.content.ResearchTaskDefinition
-import com.algorithmlx.ecr.api.research.content.TaskListBookElement
+import com.algorithmlx.ecr.api.research.content.element.impl.TaskListBookElement
+import com.algorithmlx.ecr.api.research.progress.ClientResearchState
+import com.algorithmlx.ecr.api.research.task.ResearchTask
+import com.algorithmlx.ecr.api.research.task.ResearchTaskDefinition
+import com.algorithmlx.ecr.api.research.task.ResearchTaskProgress
+import com.algorithmlx.ecr.api.research.task.impl.CraftingResearchTask
+import com.algorithmlx.ecr.api.research.task.impl.ExperienceResearchTask
+import com.algorithmlx.ecr.api.research.task.impl.ItemResearchTask
 import com.mojang.blaze3d.platform.cursor.CursorTypes
 import net.minecraft.client.Minecraft
 import net.minecraft.client.renderer.RenderPipelines

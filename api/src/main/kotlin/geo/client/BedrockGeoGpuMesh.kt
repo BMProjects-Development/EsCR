@@ -7,7 +7,7 @@ import java.nio.ByteBuffer
 import java.nio.ByteOrder
 import java.util.IdentityHashMap
 
-internal class BedrockGeoGpuMesh(val vertexBuffer: GpuBuffer, val vertexCount: Int): AutoCloseable {
+class BedrockGeoGpuMesh(val vertexBuffer: GpuBuffer, val vertexCount: Int): AutoCloseable {
     val indexCount: Int = vertexCount / 4 * 6
 
     override fun close() {
@@ -15,7 +15,7 @@ internal class BedrockGeoGpuMesh(val vertexBuffer: GpuBuffer, val vertexCount: I
     }
 }
 
-internal object BedrockGeoGpuMeshCache {
+object BedrockGeoGpuMeshCache {
     private val meshes = IdentityHashMap<BakedGeoModel, BedrockGeoGpuMesh>()
     private var rendererUsers = 0
 
@@ -59,13 +59,13 @@ internal object BedrockGeoGpuMeshCache {
         invalidationRequested = false
     }
 
-    internal fun flushInvalidation() {
+    fun flushInvalidation() {
         if (!invalidationRequested) return
         close()
     }
 }
 
-internal object BedrockGeoGpuPacking {
+object BedrockGeoGpuPacking {
     const val MATRIX_TEXELS_PER_BONE = 7
     const val METADATA_TEXELS_PER_INSTANCE = 1
     const val FLOATS_PER_TEXEL = 4

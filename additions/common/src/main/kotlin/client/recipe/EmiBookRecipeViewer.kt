@@ -1,6 +1,6 @@
 package com.algorithmlx.ecr.additions.client.recipe
 
-import com.algorithmlx.ecr.api.client.research.BookRecipeViewer
+import com.algorithmlx.ecr.api.client.research.recipe.viewer.BookRecipeViewer
 import dev.emi.emi.api.EmiApi
 import dev.emi.emi.api.stack.EmiStack
 import net.minecraft.client.Minecraft
